@@ -6832,7 +6832,7 @@ function _list({ x, y, w, h, properties } = {}) {
 					// Always use tracked folder relative path for reading, it will be discarded if playlist does not contain relative paths
 					const remDupl = pls.extension === '.xsp' && this.bRemoveDuplicatesSmartPls ? this.removeDuplicatesAutoPls : [];
 					if (pls.extension === '.xsp') { setLocks(fbPlaylistIndex, ['AddItems', 'RemoveItems'], 'remove'); }
-					loadPromise.bDone = loadTracksFromPlaylist({ playlistPath: pls.path, playlistIndex: plman.ActivePlaylist, relPath: this.playlistsPath, remDupl, bAdvTitle: this.bAdvTitle, bMultiple: this.bMultiple, xspfRules: { ...this.xspfRules } });
+					loadPromise.bDone = loadTracksFromPlaylist({ playlistPath: pls.path, playlistIndex: fbPlaylistIndex, relPath: this.playlistsPath, remDupl, bAdvTitle: this.bAdvTitle, bMultiple: this.bMultiple, xspfRules: { ...this.xspfRules } });
 					loadPromise.bLoaded = Promise.resolve(true);
 					void loadPromise.bDone.then((bDone) => {
 						if (!bDone && (pls.extension !== '.xspf' || utils.CheckComponent('foo_xspf_1'))) {
