@@ -88,6 +88,7 @@
 ### Changed
 - Playlist formats: category metadata is now multi-value supporting values split by ';'. Note all items tracked by the manager will be automatically updated at startup (existing playlist files don't need to be rewritten though). Change has been done to support other players metadata, like [Namida](https://github.com/namidaco/namida/issues/1336). Note tags had already multi-value support.
 - UI: some menus now have default actions set (bold text), if JS-Host allows it. This is only a minor display detail without any associated functionality.
+- UI: loaded playlists are not focused as active playlist until all tracks are fully loaded.
 - Statistics: minor improvements to menu entries display.
 - Exporting Playlist: improved 'FiiO (playlists folder)' and 'Namida (playlists folder)' export and convert presets to better handle tags with '|' or non ASCII chars at end of folder names, so they match foobar2000 converter output paths. This is in fact a workaround to a [foobar2000 undesired behavior](https://hydrogenaudio.org/index.php/topic,129623.0.html).
 - Helpers: updated helpers.
@@ -99,11 +100,13 @@
 - Installation: new installations will use D2D draw mode by default.
 ### Removed
 ### Fixed
+- AutoTags: 'bMirrorChanges' auto tag not working as intended due to buggy active playlist behavior. See [Issue 94](https://github.com/regorxxx/Playlist-Manager-SMP/issues/94).
 - Statistics: fixed vertical labels position on Horizontal bars charts when using multiple series (for ex. using 3 axis).
 - Statistics: minor fixes on focused point highlighting in some cases.
 - Statistics: fix Y-Tittle being shown even if it was disabled.
 - Statistics: fix horizontal grid width in some chart types.
 - UI: share UI settings feature not working.
+- UI: fix duplication error re-loading a playlist already present on foobar at idx 0.
 
 ## [1.0.0-beta.12] - 2026-09-14
 ### Added

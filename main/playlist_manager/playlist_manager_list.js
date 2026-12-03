@@ -1,5 +1,5 @@
 ﻿'use strict';
-//22/11/26
+//03/12/26
 
 /* exported _list */
 
@@ -6825,14 +6825,13 @@ function _list({ x, y, w, h, properties } = {}) {
 				}
 			} else { // Or file
 				if (_isFile(pls.path)) { // NOSONAR
-					if (!fbPlaylistIndex) { fbPlaylistIndex = plman.CreatePlaylist(plman.PlaylistCount, oldNameId); } //If it was not loaded on foobar2000, then create a new one
-					if (bFocus) { plman.ActivePlaylist = fbPlaylistIndex; }
+					if (typeof fbPlaylistIndex === 'undefined') { fbPlaylistIndex = plman.CreatePlaylist(plman.PlaylistCount, oldNameId); } //If it was not loaded on foobar2000, then create a new one
 					// Try to load handles from library first, greatly speeds up non fpl large playlists
 					// But it will fail as soon as any track is not found on library
 					// Always use tracked folder relative path for reading, it will be discarded if playlist does not contain relative paths
 					const remDupl = pls.extension === '.xsp' && this.bRemoveDuplicatesSmartPls ? this.removeDuplicatesAutoPls : [];
 					if (pls.extension === '.xsp') { setLocks(fbPlaylistIndex, ['AddItems', 'RemoveItems'], 'remove'); }
-					loadPromise.bDone = loadTracksFromPlaylist({ playlistPath: pls.path, playlistIndex: plman.ActivePlaylist, relPath: this.playlistsPath, remDupl, bAdvTitle: this.bAdvTitle, bMultiple: this.bMultiple, xspfRules: { ...this.xspfRules } });
+					loadPromise.bDone = loadTracksFromPlaylist({ playlistPath: pls.path, playlistIndex: fbPlaylistIndex, relPath: this.playlistsPath, remDupl, bAdvTitle: this.bAdvTitle, bMultiple: this.bMultiple, xspfRules: { ...this.xspfRules } });
 					loadPromise.bLoaded = Promise.resolve(true);
 					void loadPromise.bDone.then((bDone) => {
 						if (!bDone && (pls.extension !== '.xspf' || utils.CheckComponent('foo_xspf_1'))) {
@@ -6853,6 +6852,7 @@ function _list({ x, y, w, h, properties } = {}) {
 							setTimeout(() => this.updatePlaylistFpl(fbPlaylistIndex), 2000);
 						}
 						this.repaint(false, 'list');
+						if (bFocus) { plman.ActivePlaylist = fbPlaylistIndex; }
 					});
 				} else {
 					fb.ShowPopupMessage('Playlist file does not exist: ' + pls.name + '\nPath: ' + pls.path, window.FullPanelName);
