@@ -1,5 +1,5 @@
 ﻿'use strict';
-//20/11/26
+//04/12/26
 
 /* exported _background */
 
@@ -1183,7 +1183,7 @@ function _background({
 			front_embedded: 10, back_embedded: 11, disc_embedded: 12, icon_embedded: 13, artist_embedded: 14
 		};
 		const id = AlbumArtId[mode] || 0;
-		return utils.GetAlbumArtAsyncV2(void (0), handle, id % 5, id < 10, id >= 10, bNoLoadImg);
+		return utils.GetAlbumArtAsyncV2(window.ID, handle, id % 5, id < 10, id >= 10, bNoLoadImg);
 	};
 	/**
 	 * Gets current art path which may link to a static file or file within folder set

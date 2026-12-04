@@ -1,7 +1,7 @@
 ﻿'use strict';
-//21/11/26
+//03/12/26
 
-/* exported colorBlind, colorbrewer, LEFT, RIGHT, CENTRE, DT_CENTER, SF_CENTRE, LM, TM, nextId, _tt, blendColors, lightenColor, darkenColor, tintColor, opaqueColor, invert, _gdiFont, removeIdFromStr, _textWidth, _textHeight, _textLines, _textLinesWrap, popup, applyAsMask, applyMask, getRed, getBlue, getGreen, getAlpha, applyEffectAsMask, applyEffect, applyEffectAsMaskEffect */
+/* exported colorBlind, colorbrewer, LEFT, RIGHT, CENTRE, DT_CENTER, SF_CENTRE, LM, TM, nextId, _tt, blendColors, lightenColor, darkenColor, tintColor, opaqueColor, invert, _gdiFont, removeIdFromStr, _textWidth, _textHeight, _textLines, _textLinesWrap, popup, applyAsMask, applyMask, getRed, getBlue, getGreen, getAlpha, applyEffectAsMask, applyEffect, applyEffectAsMaskEffect, createShapeMaskFrom */
 
 include(fb.ComponentPath + 'docs\\Flags.js');
 /* global DT_VCENTER:readable, DT_NOPREFIX:readable, DT_CALCRECT:readable, DT_END_ELLIPSIS:readable, DT_RIGHT:readable, DT_CENTER:readable, TTDT_INITIAL:readable, FontStyle:readable */
@@ -645,3 +645,24 @@ function applyEffect(img, effectCallback, imgDest = d2d.CreateImage(img.Width, i
 	}
 	return img;
 };
+
+/**
+ * Creates a mask from an image, preserving transparency, looking at each individual px and converting them to black or white. Note result image has no intermediate values, only black and white, so the mask only contains the shape data.
+ *
+ * @function
+ * @name createShapeMaskFrom
+ * @param {D2DBitmap|GdiBitmap} img - Img source
+ * @returns {D2DBitmap|GdiBitmap} Mask
+ */
+
+function createShapeMaskFrom(img) {
+	if (img && img.GetPixelData) {
+		const pxData = img.GetPixelData('bgra32');
+		const len = pxData.length;
+		for (let i = 3; i < len; i += 4) {
+			pxData[i - 3] = pxData[i - 2] = pxData[i - 1] = pxData[i] > 0 ? 0 : 255;
+		}
+		return gdi.CreateImageFromPixelData(pxData, img.Width, img.Height, 'bgra32');
+	}
+	return null;
+}
